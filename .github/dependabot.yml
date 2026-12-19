@@ -1,9 +1,13 @@
 version: 2
 updates:
+  # Expo pins React, React Native and its native modules to versions tested with each SDK.
+  # Bump those together with `npx expo install --fix` when upgrading the SDK, not one by one.
+  # Version-update PRs are therefore off for npm; Dependabot security updates still apply.
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
