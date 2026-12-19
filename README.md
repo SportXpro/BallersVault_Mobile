@@ -1,56 +1,58 @@
-# Welcome to your Expo app 👋
+# BallersVault Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+*Fund the journey. Verify the progress. Never own the player.*
 
-## Get started
+The Expo (React Native) companion app for BallersVault, a proof-of-impact sponsorship protocol for young footballers on Stellar.
 
-1. Install dependencies
+The phone app does what's useful in the field. It **never holds a wallet key**, so anything that moves money or writes to the contract is signed with your Stellar wallet in the web app.
 
-   ```bash
-   npm install
-   ```
+| Screen | What it does |
+| --- | --- |
+| **Funds** | Lists open purpose-locked funds, with live totals for raised and paid-to-supplier amounts. Shows each fund's purchase requests and their status. |
+| **Players** | Search verified players. Under-18 players only show a first name, initial, age band and region. |
+| **Passport** | Your Sponsor Impact Passport (players supported, training sessions, trial journeys, equipment verified) and its verified receipts. You can also look up any sponsor's passport. |
+| **Upload** | For academies and suppliers. Photograph or pick an invoice, progress evidence or a signed guardian consent form, then upload it privately. The app returns the sha256 fingerprint, which the web app commits on-chain. |
+| **Account** | Pair this device, sign out, or open the web app for wallet actions. |
 
-2. Start the app
+## Sign-in: device pairing
 
-   ```bash
-   npx expo start
-   ```
+1. Sign in on the web app with a Stellar wallet (SEP-10).
+2. Go to Dashboard → *Use BallersVault on your phone* → **Create pairing code**.
+3. In the app, open Account → *Enter pairing code*. The code works once and expires after 5 minutes.
 
-In the output, you'll find options to open the app in a
+The API token is stored in the device keychain or keystore via `expo-secure-store`. On the web build, tokens are not persisted.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Setup
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requires Node 22+.
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env        # set EXPO_PUBLIC_API_URL / EXPO_PUBLIC_WEB_URL
+npx expo start              # press a (Android), i (iOS) or w (web)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+On a physical device, point `EXPO_PUBLIC_API_URL` at your computer's LAN IP (for example `http://192.168.1.20:8080`).
 
-### Other setup steps
+## Checks
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm run typecheck
+npm run lint
+npx expo-doctor
+npx expo export --platform android --platform web   # bundle without a device
+```
 
-## Learn more
+## Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/app/            Expo Router screens: (tabs)/ funds, players, passport, upload, account; pair; funds/[id]; players/[id]
+src/lib/            API client, session (pairing + SecureStore), formatting, API types
+src/components/ui   Shared UI primitives and brand colours
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+`src/lib/types.ts` mirrors the web app's `src/lib/types.ts`. Both describe the backend's response shapes, so keep them in sync.
 
-## Join the community
+## License
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT, see [LICENSE](LICENSE).
